@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700&display=swap');
+
+/* Page setup */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: #0d0d1a; color: #e0e0f0; font-family: 'Inter', sans-serif; font-size: 11pt; line-height: 1.6; }
+
+/* Page break utility */
+.page-break { page-break-after: always; }
+
+/* Cover */
+.cover {
+  background: linear-gradient(160deg, #0d0d1a 0%, #1a1a4a 60%, #0f3460 100%);
+  min-height: 100vh;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cover-edition { font-size: 9pt; letter-spacing: 4px; color: #7c6ef2; text-transform: uppercase; margin-bottom: 20px; }
+.cover-title { font-family: 'Bangers', cursive; font-size: 72pt; color: #fff; line-height: 0.9; letter-spacing: 2px; text-shadow: 4px 4px 0 #7c6ef2; margin-bottom: 20px; }
+.cover-subtitle { font-size: 14pt; color: #a0a0c0; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; }
+.cover-image { width: 100%; border-radius: 12px; border: 3px solid #7c6ef2; margin-top: 30px; }
+
+/* Section layout */
+.section { padding: 50px; background: #0d0d1a; min-height: 100vh; }
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #7c6ef2;
+  padding-bottom: 12px;
+}
+.section-number { font-family: 'Bangers', cursive; font-size: 36pt; color: #7c6ef2; line-height: 1; }
+.section-title { font-family: 'Bangers', cursive; font-size: 22pt; color: #fff; letter-spacing: 2px; }
+
+/* Panel images */
+.panel-image-wrap { margin: 20px 0 28px; }
+.panel-image { width: 100%; border-radius: 8px; border: 2px solid #4a4a6a; }
+
+/* Body content */
+.section-body h1, .section-body h2, .section-body h3 { color: #fff; margin: 18px 0 10px; font-weight: 700; }
+.section-body p { color: #c0c0d0; margin-bottom: 14px; }
+.section-body ul, .section-body ol { color: #c0c0d0; padding-left: 22px; margin-bottom: 14px; }
+.section-body li { margin-bottom: 6px; }
+.section-body strong { color: #e0e0ff; }
+.section-body a { color: #7c6ef2; text-decoration: none; border-bottom: 1px dotted #7c6ef2; }
+.section-body code { background: #1a1a3a; color: #a0f0d0; padding: 2px 6px; border-radius: 4px; font-size: 9.5pt; }
+.section-body blockquote { border-left: 4px solid #7c6ef2; padding-left: 16px; margin: 16px 0; color: #a0a0c0; font-style: italic; }

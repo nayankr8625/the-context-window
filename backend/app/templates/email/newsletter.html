@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Context Window #{{ edition_number }}</title>
+  <style>
+    /* Reset */
+    body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f0f; color: #e0e0e0; }
+    table { border-spacing: 0; border-collapse: collapse; }
+    td { padding: 0; }
+    img { border: 0; display: block; }
+    a { color: #7c6ef2; text-decoration: none; }
+
+    /* Layout */
+    .wrapper { width: 100%; background: #0f0f0f; padding: 24px 0; }
+    .container { max-width: 600px; margin: 0 auto; background: #1a1a2e; border-radius: 12px; overflow: hidden; }
+
+    /* Header */
+    .header { background: linear-gradient(135deg, #16213e 0%, #0f3460 100%); padding: 32px 40px; text-align: center; }
+    .header h1 { margin: 0; font-size: 28px; color: #fff; letter-spacing: -0.5px; }
+    .header .edition { color: #7c6ef2; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+    /* Section */
+    .section { padding: 28px 40px; border-bottom: 1px solid #2a2a4a; }
+    .section:last-child { border-bottom: none; }
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #7c6ef2; margin-bottom: 12px; }
+    .section h2 { margin: 0 0 14px; font-size: 20px; color: #fff; line-height: 1.3; }
+    .section p, .section li { font-size: 15px; line-height: 1.7; color: #c0c0d0; margin: 0 0 12px; }
+    .section ul { padding-left: 20px; margin: 0 0 12px; }
+
+    /* CTA Buttons */
+    .cta-row { padding: 28px 40px; display: flex; gap: 12px; text-align: center; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    .btn-primary { background: #7c6ef2; color: #fff; }
+    .btn-secondary { background: #2a2a4a; color: #c0c0d0; border: 1px solid #4a4a6a; }
+
+    /* Footer */
+    .footer { padding: 24px 40px; text-align: center; font-size: 12px; color: #606070; }
+    .footer a { color: #7c6ef2; }
+
+    /* Dark mode already — no media query needed */
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="edition">Edition #{{ edition_number }}</div>
+        <h1>The Context Window</h1>
+        <p style="color:#a0a0c0;margin:8px 0 0;font-size:14px;">Your weekly digest of what matters in AI</p>
+      </div>
+
+      <!-- CTA: Listen & Download -->
+      <div class="cta-row">
+        {% if audio_url %}
+        <a href="{{ audio_url }}" class="btn btn-primary">🎧 Listen to Podcast</a>
+        {% endif %}
+        {% if pdf_url %}
+        <a href="{{ pdf_url }}" class="btn btn-secondary">📄 Download PDF Edition</a>
+        {% endif %}
+      </div>
+
+      <!-- Newsletter Sections -->
+      {% for section_name in section_order %}
+      {% if section_name in sections %}
+      <div class="section">
+        <div class="section-label">{{ section_name }}</div>
+        <div>{{ sections[section_name] | safe }}</div>
+      </div>
+      {% endif %}
+      {% endfor %}
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>You're receiving this because you subscribed to The Context Window.</p>
+        <p><a href="#">Unsubscribe</a> · <a href="#">View in browser</a></p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

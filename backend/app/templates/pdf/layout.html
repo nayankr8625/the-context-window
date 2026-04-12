@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <title>The Context Window #{{ edition_number }}</title>
+</head>
+<body>
+
+  <!-- Cover Page -->
+  <div class="cover page-break">
+    <div class="cover-edition">EDITION #{{ edition_number }}</div>
+    <h1 class="cover-title">THE<br>CONTEXT<br>WINDOW</h1>
+    <div class="cover-subtitle">Weekly AI Intelligence Report</div>
+    {% if images.get("Big Story") %}
+    <img class="cover-image" src="{{ images['Big Story'] }}" alt="Cover" />
+    {% endif %}
+  </div>
+
+  <!-- Content Sections -->
+  {% for section_name in section_order %}
+  {% if section_name in sections %}
+  <div class="section {% if not loop.last %}page-break{% endif %}">
+
+    <div class="section-header">
+      <span class="section-number">{{ loop.index | string | zfill(2) }}</span>
+      <span class="section-title">{{ section_name | upper }}</span>
+    </div>
+
+    {% if section_name in images %}
+    <div class="panel-image-wrap">
+      <img class="panel-image" src="{{ images[section_name] }}" alt="{{ section_name }}" />
+    </div>
+    {% endif %}
+
+    <div class="section-body">
+      {{ sections[section_name] | safe }}
+    </div>
+
+  </div>
+  {% endif %}
+  {% endfor %}
+
+</body>
+</html>
