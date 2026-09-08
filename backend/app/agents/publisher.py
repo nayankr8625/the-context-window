@@ -1,49 +1,57 @@
 """
 Node 4: Publisher
-Writes edition to Supabase, assembles final HTML email.
+Writes edition to the store and assembles the final HTML email.
 """
 
+from __future__ import annotations
+
 import logging
-from datetime import datetime, timezone
 
 from app.agents.state import GraphState
-from app.integrations.supabase_client import get_supabase
+from app.runtime.runs import run_tracker
+from app.store.repository import get_store
 from app.utils.email_renderer import render_email_html
+from app.utils.markdown import extract_title
 
 logger = logging.getLogger(__name__)
 
 
 async def publisher_node(state: GraphState) -> GraphState:
-    logger.info("Publisher: writing to DB and assembling email")
+    logger.info("Publisher: writing to store and assembling email")
+    run_id = state.get("run_id")
+    store = get_store()
 
-    supabase = get_supabase()
-
-    # Determine edition number
-    result = supabase.table("media_archives").select("edition_number").order(
-        "edition_number", desc=True
-    ).limit(1).execute()
-    last_edition = result.data[0]["edition_number"] if result.data else 0
-    edition_number = last_edition + 1
-
-    # Upsert archive record
-    supabase.table("media_archives").upsert(
-        {
-            "edition_number": edition_number,
-            "publish_date": datetime.now(timezone.utc).isoformat(),
-            "title": f"Week in AI — Edition #{edition_number}",
-            "content_markdown": state["master_markdown"],
-            "pdf_url": state["pdf_file_url"],
-            "podcast_url": state["audio_file_url"],
-        }
-    ).execute()
-    logger.info(f"Publisher: edition #{edition_number} saved to Supabase")
-
-    # Render email HTML
+    edition_number = store.next_edition_number()
+    title = extract_title(state["master_markdown"], edition_number)
     html_email_content = render_email_html(
         master_markdown=state["master_markdown"],
-        audio_url=state["audio_file_url"],
-        pdf_url=state["pdf_file_url"],
+        audio_url=state.get("audio_file_url") or "",
+        pdf_url=state.get("pdf_file_url") or "",
         edition_number=edition_number,
+        title=title,
     )
 
-    return {**state, "edition_number": edition_number, "html_email_content": html_email_content}
+    record = store.create_archive(
+        {
+            "edition_number": edition_number,
+            "title": title,
+            "content_markdown": state["master_markdown"],
+            "pdf_url": state.get("pdf_file_url") or "",
+            "podcast_url": state.get("audio_file_url") or "",
+            "html_email_content": html_email_content,
+            "week_focus": state.get("week_focus") or "",
+            "signal_score": state.get("signal_score") or 0,
+            "podcast_script": state.get("podcast_script") or "",
+        }
+    )
+    logger.info("Publisher: edition #%s saved (%s)", edition_number, record.get("id"))
+    if run_id:
+        run_tracker.append_event(run_id, "publisher", f"Filed edition #{edition_number}: {title}")
+
+    return {
+        **state,
+        "edition_number": edition_number,
+        "edition_id": record.get("id", ""),
+        "title": title,
+        "html_email_content": html_email_content,
+    }

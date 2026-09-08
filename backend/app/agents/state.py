@@ -1,4 +1,11 @@
-from typing import TypedDict
+from typing import NotRequired, TypedDict
+
+
+class PipelineEvent(TypedDict):
+    ts: str
+    node: str
+    message: str
+    level: str
 
 
 class GraphState(TypedDict):
@@ -25,3 +32,13 @@ class GraphState(TypedDict):
 
     # Node 5: Distributor
     distribution_status: str
+
+    # Runtime extras
+    run_id: NotRequired[str]
+    title: NotRequired[str]
+    edition_id: NotRequired[str]
+    signal_score: NotRequired[int]
+    dry_run: NotRequired[bool]
+    skip_distribution: NotRequired[bool]
+    pipeline_events: NotRequired[list[PipelineEvent]]
+    errors: NotRequired[list[str]]

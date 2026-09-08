@@ -1,4 +1,8 @@
-"""Fetches trending AI/ML GitHub repositories."""
+"""Fetches trending AI/ML GitHub repositories from the last two weeks."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -8,12 +12,16 @@ TRENDING_URL = "https://api.github.com/search/repositories"
 
 
 async def fetch_github_trending(max_results: int = 10) -> list[dict]:
-    headers = {"Accept": "application/vnd.github+json"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "TheContextWindow/1.0"}
     if settings.github_token:
         headers["Authorization"] = f"Bearer {settings.github_token}"
 
+    since = (datetime.now(timezone.utc) - timedelta(days=14)).date().isoformat()
     params = {
-        "q": "topic:machine-learning topic:artificial-intelligence created:>2026-03-01",
+        "q": (
+            "topic:machine-learning OR topic:artificial-intelligence OR topic:llm "
+            f"created:>{since}"
+        ),
         "sort": "stars",
         "order": "desc",
         "per_page": max_results,
@@ -30,10 +38,9 @@ async def fetch_github_trending(max_results: int = 10) -> list[dict]:
             {
                 "repo": item["full_name"],
                 "stars": item["stargazers_count"],
-                "description": item.get("description", ""),
+                "description": item.get("description") or "",
                 "url": item["html_url"],
-                "language": item.get("language", ""),
+                "language": item.get("language") or "",
             }
         )
-
     return repos
